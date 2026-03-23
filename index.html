@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Favorite Person ✨</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fff0f3;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Prevents scrolling when button moves */
+        }
+
+        #main-card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            width: 90%; /* Responsive width for mobile */
+            max-width: 350px;
+            position: relative;
+        }
+
+        .heart-gif { font-size: 50px; margin-bottom: 10px; }
+        h1 { color: #ff4d6d; font-size: 24px; margin: 10px 0; }
+        
+        #reaction-text {
+            height: 20px;
+            color: #ff85a1;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            width: 100%;
+            margin-top: 20px;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            touch-action: manipulation; /* Optimized for mobile taps */
+            z-index: 100;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+        }
+
+        #noBtn {
+            background-color: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            transition: all 0.1s ease;
+        }
+
+        #success-msg { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="main-card">
+        <div id="content">
+            <div class="heart-gif">💝</div>
+            <h1>Will you be mine?</h1>
+            <div id="reaction-text">I'm serious about this... ✨</div>
+            
+            <div class="btn-group">
+                <button id="yesBtn" onclick="accepted()">YES</button>
+                <button id="noBtn" ontouchstart="moveNo(event)" onclick="moveNo(event)">NO</button>
+            </div>
+        </div>
+
+        <div id="success-msg">
+            <div class="heart-gif">🥰</div>
+            <h1 style="color: #ff4d6d;">Yayyy! ❤️</h1>
+            <p style="color: #5a67d8; font-weight: 600;">Thank you for saying Yes!</p>
+            <p style="font-size: 13px; color: #94a3b8;">You just made me the happiest person ever.</p>
+        </div>
+    </div>
+
+    <script>
+        const messages = ["Nice try! 😉", "Try again! ✨", "No chance! 😋", "Too slow! 🚀", "Click YES! 🥰"];
+
+        function moveNo(event) {
+            // Prevent default behavior to stop accidental clicks
+            event.preventDefault();
+            
+            const btn = document.getElementById('noBtn');
+            const reaction = document.getElementById('reaction-text');
+            
+            // Screen limits
+            const padding = 20;
+            const maxX = window.innerWidth - btn.offsetWidth - padding;
+            const maxY = window.innerHeight - btn.offsetHeight - padding;
+            
+            // Generate random position
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            btn.style.position = "fixed";
+            btn.style.left = newX + "px";
+            btn.style.top = newY + "px";
+
+            // Update text
+            reaction.innerText = messages[Math.floor(Math.random() * messages.length)];
+        }
+
+        function accepted() {
+            document.getElementById('content').style.display = 'none';
+            document.getElementById('noBtn').style.display = 'none';
+            document.getElementById('success-msg').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
